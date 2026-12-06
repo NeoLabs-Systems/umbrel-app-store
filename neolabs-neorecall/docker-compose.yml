@@ -5,7 +5,7 @@ services:
     environment:
       APP_HOST: neolabs-neorecall_server_1
       APP_PORT: 4500
-      PROXY_AUTH_WHITELIST: "/api/*,/ws*"
+      PROXY_AUTH_WHITELIST: "/api/*,/oauth/*,/.well-known/*,/mcp*,/ws*"
 
   server:
     image: ghcr.io/neolabs-systems/neorecall:0.1.4-beta.43@sha256:ac41a280ebf45aa2d51f1416b75b1db601cd1bc6dacc91ce291b5d2c6cea4732
@@ -21,3 +21,4 @@ services:
       NEORECALL_TRUST_PROXY: "true"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+      - "${DEVICE_DOMAIN_NAME}:host-gateway"

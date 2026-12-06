@@ -17,3 +17,6 @@ services:
       ALLOWED_ORIGINS: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT},https://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
       PUBLIC_URL: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
       TRUST_PROXY: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "${DEVICE_DOMAIN_NAME}:host-gateway"

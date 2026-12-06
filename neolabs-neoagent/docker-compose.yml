@@ -19,3 +19,4 @@ services:
       SESSION_SECRET: "${APP_SEED}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+      - "${DEVICE_DOMAIN_NAME}:host-gateway"
