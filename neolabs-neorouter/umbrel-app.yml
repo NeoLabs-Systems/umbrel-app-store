@@ -39,7 +39,7 @@ environment:
     note: Anonymous usage statistics sent to NeoAnalytics.
 category: ai
 name: NeoRouter
-version: "0.2.0"
+version: "0.2.2"
 tagline: Self-hosted AI inference router — one endpoint for every model
 description: >-
   NeoRouter is a self-hosted AI inference router that gives OpenAI and Anthropic
@@ -50,7 +50,19 @@ description: >-
 
   Local provider URLs are enabled by default so you can connect directly to
   Ollama or other LAN/Umbrel inference servers.
-releaseNotes: ""
+releaseNotes: >-
+  <p align="center">
+  <strong>Download NeoRouter v0.2.2</strong>
+  </p>
+
+
+  <p align="center">
+  <a href="https://github.com/NeoLabs-Systems/NeoRouter/releases/download/untagged-f75bb4150c18277dbe49/neorouter-cli-linux-x64"><img alt="Linux x64" src="https://img.shields.io/badge/Linux-x64-f0a126?style=for-the-badge&logo=linux&logoColor=white"></a>
+  <a href="https://github.com/NeoLabs-Systems/NeoRouter/releases/download/untagged-f75bb4150c18277dbe49/neorouter-cli-linux-arm64"><img alt="Linux arm64" src="https://img.shields.io/badge/Linux-arm64-f0a126?style=for-the-badge&logo=linux&logoColor=white"></a>
+  <a href="https://github.com/NeoLabs-Systems/NeoRouter/releases/download/untagged-f75bb4150c18277dbe49/neorouter-cli-macos-x64"><img alt="macOS Intel" src="https://img.shields.io/badge/macOS-x64-1...
+
+
+  Full release notes: https://github.com/NeoLabs-Systems/NeoRouter/releases/tag/v0.2.2
 
 developer: NeoLabs
 website: https://github.com/NeoLabs-Systems/NeoRouter

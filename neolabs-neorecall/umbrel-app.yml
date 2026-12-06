@@ -39,7 +39,7 @@ environment:
     note: Anonymous usage statistics sent to NeoAnalytics.
 category: ai
 name: NeoRecall
-version: "0.1.4-beta.43"
+version: "0.1.4"
 tagline: Self-hosted smart recording system for meetings and conversations
 description: >-
   NeoRecall is a self-hosted smart recording and memory system that transcribes,
@@ -50,7 +50,19 @@ description: >-
 
   Recordings, transcripts, vector indexes, and databases are stored in your
   Umbrel app data directory.
-releaseNotes: ""
+releaseNotes: >-
+  <p align="center">
+  <strong>Download NeoRecall v0.1.4</strong>
+  </p>
+
+
+  <p align="center">
+  <a href="https://github.com/NeoLabs-Systems/NeoRecall/releases/download/untagged-cd66dbdefa40555dc221/NeoRecall-macOS-0.1.4.dmg"><img alt="macOS app" src="https://img.shields.io/badge/macOS-dmg-1c2117?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/NeoLabs-Systems/NeoRecall/releases/download/untagged-cd66dbdefa40555dc221/NeoRecall-Windows-x64-0.1.4.zip"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078d4?style=for-the-badge&logo=windows&logoColor=white"></a>
+  <a href="https://github.com/NeoLabs-Systems/NeoRecall/releases/download/untagged-cd66dbdefa40555dc221/NeoRecall-Android-0.1.4.apk"><img alt="Android APK" src="https://img.shields.io/bad...
+
+
+  Full release notes: https://github.com/NeoLabs-Systems/NeoRecall/releases/tag/v0.1.4
 
 developer: NeoLabs
 website: https://github.com/NeoLabs-Systems/NeoRecall

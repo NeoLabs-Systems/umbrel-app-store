@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_WHITELIST: "/api/*,/dav/*,/ws*"
 
   server:
-    image: ghcr.io/neolabs-systems/neocloud:0.1.1@sha256:602738da17fbece99322655b696b51d64ae2035d066f447daab1a94974a1ba60
+    image: ghcr.io/neolabs-systems/neocloud:0.1.2@sha256:6e6dc0f1513c661bade48121a8f9f66c63ca32467d9f8a5e0a0f840dc2d7bea4
     restart: on-failure
     stop_grace_period: 40s
     volumes:
