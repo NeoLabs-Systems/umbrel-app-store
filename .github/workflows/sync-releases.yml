@@ -1,0 +1,68 @@
+name: Sync Releases
+
+on:
+  schedule:
+    # Check for new NeoLabs releases every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Optional channel override for all apps (leave empty to use scripts/apps.json)
+        required: false
+        type: choice
+        options:
+          - ""
+          - stable
+          - beta
+      app:
+        description: Optional single app ID to sync (e.g. neolabs-neoagent)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync upstream NeoLabs releases
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync latest releases and multi-arch digests
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          args=()
+          if [ -n "${{ inputs.channel }}" ]; then
+            args+=(--channel "${{ inputs.channel }}")
+          fi
+          if [ -n "${{ inputs.app }}" ]; then
+            args+=(--app "${{ inputs.app }}")
+          fi
+          node scripts/sync-releases.mjs "${args[@]}"
+
+      - name: Validate updated packages
+        run: node scripts/validate.mjs
+
+      - name: Commit and push updates
+        if: steps.sync.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync ${{ steps.sync.outputs.summary }}"
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,20 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: neolabs-neoagent_server_1
+      APP_PORT: 3333
+      PROXY_AUTH_WHITELIST: "/api/*,/ws*"
+
+  server:
+    image: ghcr.io/neolabs-systems/neoagent:3.10.0@sha256:208d48d26ca91f44b56fbfcbbe78cc64c8bdbdc2fab4ceff3b901fe0a37194e7
+    restart: on-failure
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      ALLOWED_ORIGINS: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT},https://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
+      PUBLIC_URL: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
+      TRUST_PROXY: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

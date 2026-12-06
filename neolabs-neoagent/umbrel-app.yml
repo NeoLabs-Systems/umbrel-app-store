@@ -1,0 +1,52 @@
+manifestVersion: 1
+id: neolabs-neoagent
+storage:
+  dataRoot: data
+environment:
+  - name: PUBLIC_URL
+    services:
+      - server
+    note: External URL used for OAuth callbacks and email links (e.g. https://agent.example.com). Defaults to your Umbrel address.
+  - name: ALLOWED_ORIGINS
+    services:
+      - server
+    note: Comma-separated browser origins allowed to sign in (e.g. http://192.168.1.20:3333,https://agent.example.com).
+  - name: ANALYTICS_ENABLED
+    services:
+      - server
+    default: "true"
+    options:
+      - "true"
+      - "false"
+    note: Anonymous usage statistics sent to NeoAnalytics.
+category: ai
+name: NeoAgent
+version: "3.10.0"
+tagline: Self-hosted AI agent for automation, messaging, tools, and device control
+description: >-
+  NeoAgent is a self-hosted AI agent server for automation, messaging, tools,
+  integrations, and device control. Open the app after installation to create
+  your first account, which automatically becomes the administrator.
+
+
+  Everything persists in your Umbrel app data directory (database, workspaces,
+  and configuration), and updates are delivered automatically through the
+  NeoLabs App Store.
+releaseNotes: ""
+
+developer: NeoLabs
+website: https://github.com/NeoLabs-Systems/NeoAgent
+dependencies: []
+repo: https://github.com/NeoLabs-Systems/NeoAgent
+support: https://github.com/NeoLabs-Systems/NeoAgent/issues
+
+port: 3333
+icon: https://raw.githubusercontent.com/NeoLabs-Systems/umbrel-app-store/main/assets/neoagent.svg
+gallery: []
+path: "/app"
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: NeoLabs
+submission: https://github.com/NeoLabs-Systems/umbrel-app-store

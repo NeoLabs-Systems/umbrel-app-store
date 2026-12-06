@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: neolabs-neocloud_server_1
+      APP_PORT: 3344
+      PROXY_AUTH_WHITELIST: "/api/*,/dav/*,/ws*"
+
+  server:
+    image: ghcr.io/neolabs-systems/neocloud:0.1.1@sha256:602738da17fbece99322655b696b51d64ae2035d066f447daab1a94974a1ba60
+    restart: on-failure
+    stop_grace_period: 40s
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      ALLOWED_ORIGINS: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT},https://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
+      PUBLIC_URL: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
+      TRUST_PROXY: "true"

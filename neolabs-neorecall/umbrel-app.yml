@@ -1,0 +1,70 @@
+manifestVersion: 1
+id: neolabs-neorecall
+storage:
+  dataRoot: data
+environment:
+  - name: NEORECALL_PUBLIC_URL
+    services:
+      - server
+    note: External URL used for OAuth callbacks and email links (e.g. https://recall.example.com). Defaults to your Umbrel address.
+  - name: NEORECALL_ALLOWED_ORIGINS
+    services:
+      - server
+    note: Comma-separated browser origins allowed to access NeoRecall.
+  - name: AI_PROVIDER
+    services:
+      - server
+    default: openai_compatible
+    note: LLM provider for summaries and Q&A (e.g. openai_compatible, openai, anthropic, gemini).
+  - name: AI_API_BASE_URL
+    services:
+      - server
+    note: OpenAI-compatible base URL (for example http://host.docker.internal:11434/v1 for local Ollama or NeoRouter).
+  - name: AI_API_MODEL
+    services:
+      - server
+    note: Model identifier used for meeting summaries and search.
+  - name: TRANSCRIPTION_PROVIDER
+    services:
+      - server
+    default: openai-compatible
+    note: Transcription backend (local sherpa-onnx or openai-compatible API).
+  - name: ANALYTICS_ENABLED
+    services:
+      - server
+    default: "true"
+    options:
+      - "true"
+      - "false"
+    note: Anonymous usage statistics sent to NeoAnalytics.
+category: ai
+name: NeoRecall
+version: "0.1.4-beta.43"
+tagline: Self-hosted smart recording system for meetings and conversations
+description: >-
+  NeoRecall is a self-hosted smart recording and memory system that transcribes,
+  summarizes, and indexes your meetings and conversations so you never forget
+  important details. Open the app after installation to create your first
+  account and configure your AI or transcription providers in the web UI.
+
+
+  Recordings, transcripts, vector indexes, and databases are stored in your
+  Umbrel app data directory.
+releaseNotes: ""
+
+developer: NeoLabs
+website: https://github.com/NeoLabs-Systems/NeoRecall
+dependencies: []
+repo: https://github.com/NeoLabs-Systems/NeoRecall
+support: https://github.com/NeoLabs-Systems/NeoRecall/issues
+
+port: 4500
+icon: https://raw.githubusercontent.com/NeoLabs-Systems/umbrel-app-store/main/assets/neorecall.svg
+gallery: []
+path: "/app"
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: NeoLabs
+submission: https://github.com/NeoLabs-Systems/umbrel-app-store

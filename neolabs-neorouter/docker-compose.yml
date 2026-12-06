@@ -1,0 +1,22 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: neolabs-neorouter_server_1
+      APP_PORT: 4600
+      PROXY_AUTH_WHITELIST: "/v1/*,/api/*,/ws*"
+
+  server:
+    image: ghcr.io/neolabs-systems/neorouter:0.2.0@sha256:911ee804faf471731c61327a8af08bb3da95a91bc987d3f0f1535fcf3c47ed5e
+    restart: on-failure
+    stop_grace_period: 20s
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      NEOROUTER_PUBLIC_URL: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
+      NEOROUTER_ALLOWED_ORIGINS: "http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT},https://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}"
+      NEOROUTER_TRUST_PROXY: "true"
+      NEOROUTER_ALLOW_PRIVATE_PROVIDER_URLS: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

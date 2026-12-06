@@ -1,0 +1,26 @@
+[
+  {
+    "id": "neolabs-neoagent",
+    "repo": "NeoLabs-Systems/NeoAgent",
+    "image": "ghcr.io/neolabs-systems/neoagent",
+    "channel": "stable"
+  },
+  {
+    "id": "neolabs-neocloud",
+    "repo": "NeoLabs-Systems/NeoCloud",
+    "image": "ghcr.io/neolabs-systems/neocloud",
+    "channel": "stable"
+  },
+  {
+    "id": "neolabs-neorecall",
+    "repo": "NeoLabs-Systems/NeoRecall",
+    "image": "ghcr.io/neolabs-systems/neorecall",
+    "channel": "stable"
+  },
+  {
+    "id": "neolabs-neorouter",
+    "repo": "NeoLabs-Systems/NeoRouter",
+    "image": "ghcr.io/neolabs-systems/neorouter",
+    "channel": "stable"
+  }
+]

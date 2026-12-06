@@ -1,0 +1,70 @@
+manifestVersion: 1
+id: neolabs-neorouter
+storage:
+  dataRoot: data
+environment:
+  - name: NEOROUTER_PUBLIC_URL
+    services:
+      - server
+    note: External URL shown in the dashboard and used for OAuth callbacks (e.g. https://router.example.com). Defaults to your Umbrel address.
+  - name: NEOROUTER_ALLOWED_ORIGINS
+    services:
+      - server
+    note: Comma-separated browser origins allowed to call NeoRouter.
+  - name: NEOROUTER_ALLOW_PRIVATE_PROVIDER_URLS
+    services:
+      - server
+    default: "true"
+    options:
+      - "true"
+      - "false"
+    note: Allow connecting to local/LAN providers such as Ollama, vLLM, or LM Studio.
+  - name: NEOROUTER_LOG_LEVEL
+    services:
+      - server
+    default: info
+    options:
+      - debug
+      - info
+      - warn
+      - error
+    note: Server log verbosity.
+  - name: ANALYTICS_ENABLED
+    services:
+      - server
+    default: "true"
+    options:
+      - "true"
+      - "false"
+    note: Anonymous usage statistics sent to NeoAnalytics.
+category: ai
+name: NeoRouter
+version: "0.2.0"
+tagline: Self-hosted AI inference router — one endpoint for every model
+description: >-
+  NeoRouter is a self-hosted AI inference router that gives OpenAI and Anthropic
+  clients a single unified endpoint (/v1) across cloud and local models, with
+  learning auto-routing, budgets, and free-tier tracking. Open the app after
+  installation to create the first administrator account.
+
+
+  Local provider URLs are enabled by default so you can connect directly to
+  Ollama or other LAN/Umbrel inference servers.
+releaseNotes: ""
+
+developer: NeoLabs
+website: https://github.com/NeoLabs-Systems/NeoRouter
+dependencies: []
+repo: https://github.com/NeoLabs-Systems/NeoRouter
+support: https://github.com/NeoLabs-Systems/NeoRouter/issues
+
+port: 4600
+icon: https://raw.githubusercontent.com/NeoLabs-Systems/umbrel-app-store/main/assets/neorouter.svg
+gallery: []
+path: "/app"
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: NeoLabs
+submission: https://github.com/NeoLabs-Systems/umbrel-app-store

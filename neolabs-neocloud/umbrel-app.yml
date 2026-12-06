@@ -1,0 +1,51 @@
+manifestVersion: 1
+id: neolabs-neocloud
+storage:
+  dataRoot: data
+environment:
+  - name: PUBLIC_URL
+    services:
+      - server
+    note: External URL used for share links, passkeys, and email links (e.g. https://cloud.example.com). Defaults to your Umbrel address.
+  - name: ALLOWED_ORIGINS
+    services:
+      - server
+    note: Comma-separated browser origins allowed to sign in (e.g. http://192.168.1.20:3344,https://cloud.example.com).
+  - name: ANALYTICS_ENABLED
+    services:
+      - server
+    default: "true"
+    options:
+      - "true"
+      - "false"
+    note: Anonymous usage statistics sent to NeoAnalytics.
+category: files
+name: NeoCloud
+version: "0.1.1"
+tagline: Self-hosted, encrypted multi-user file cloud
+description: >-
+  NeoCloud is a self-hosted, encrypted multi-user file cloud with browser,
+  desktop, mobile, and WebDAV access. Open the app after installation to create
+  your first account, which automatically becomes the administrator.
+
+
+  All encrypted files, databases, and keys are stored in your Umbrel app data
+  directory, which can also be moved to an external drive in umbrelOS 2.0.
+releaseNotes: ""
+
+developer: NeoLabs
+website: https://github.com/NeoLabs-Systems/NeoCloud
+dependencies: []
+repo: https://github.com/NeoLabs-Systems/NeoCloud
+support: https://github.com/NeoLabs-Systems/NeoCloud/issues
+
+port: 3344
+icon: https://raw.githubusercontent.com/NeoLabs-Systems/umbrel-app-store/main/assets/neocloud.svg
+gallery: []
+path: "/app"
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: NeoLabs
+submission: https://github.com/NeoLabs-Systems/umbrel-app-store
