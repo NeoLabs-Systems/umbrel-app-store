@@ -21,7 +21,7 @@ environment:
     note: Anonymous usage statistics sent to NeoAnalytics.
 category: ai
 name: NeoAgent
-version: "3.10.0"
+version: "3.11.0"
 tagline: Self-hosted AI agent for automation, messaging, tools, and device control
 description: >-
   NeoAgent is a self-hosted AI agent server for automation, messaging, tools,
@@ -32,7 +32,20 @@ description: >-
   Everything persists in your Umbrel app data directory (database, workspaces,
   and configuration), and updates are delivered automatically through the
   NeoLabs App Store.
-releaseNotes: ""
+releaseNotes: >-
+  <p align="center">
+  <strong>Download NeoAgent v3.11.0</strong>
+  </p>
+
+
+  <p align="center">
+  <a href="https://github.com/NeoLabs-Systems/NeoAgent/releases/tag/v3.11.0"><img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-building-6b7280?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/NeoLabs-Systems/NeoAgent/releases/tag/v3.11.0"><img alt="macOS Intel" src="https://img.shields.io/badge/macOS-building-6b7280?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/NeoLabs-Systems/NeoAgent/releases/tag/v3.11.0"><img alt="Windows x64 installer" src="https://img.shields.io/badge/Windows-building-6b7280?style=for-the-badge&logo=windows&logoColor=white"></a>
+  <a href="https://github.com/NeoLabs-Systems/NeoAgent/release...
+
+
+  Full release notes: https://github.com/NeoLabs-Systems/NeoAgent/releases/tag/v3.11.0
 
 developer: NeoLabs
 website: https://github.com/NeoLabs-Systems/NeoAgent

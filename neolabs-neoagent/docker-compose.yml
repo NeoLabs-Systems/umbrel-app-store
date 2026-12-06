@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_WHITELIST: "/api/*,/ws*"
 
   server:
-    image: ghcr.io/neolabs-systems/neoagent:3.10.0@sha256:208d48d26ca91f44b56fbfcbbe78cc64c8bdbdc2fab4ceff3b901fe0a37194e7
+    image: ghcr.io/neolabs-systems/neoagent:3.11.0@sha256:8f4afc14f39e47ade49f6f8ab77079df8973d5d7e433ab14318a5b5b471bee52
     restart: on-failure
     volumes:
       - ${APP_DATA_DIR}/data:/data
