@@ -168,25 +168,51 @@ function formatReleaseNotes(rawBody, releaseUrl) {
 }
 
 function updateManifest(manifestPath, version, formattedNotes) {
-  let content = fs.readFileSync(manifestPath, "utf8");
+  const lines = fs.readFileSync(manifestPath, "utf8").split("\n");
+  const out = [];
+  let foundVersion = false;
+  let foundNotes = false;
 
-  const versionRe = /^version:\s*.*$/m;
-  if (!versionRe.test(content)) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^version:\s*/.test(line)) {
+      out.push(`version: "${version}"`);
+      foundVersion = true;
+      continue;
+    }
+    if (/^releaseNotes:/.test(line)) {
+      foundNotes = true;
+      const replacement = formattedNotes.startsWith(">-")
+        ? `releaseNotes: ${formattedNotes}`
+        : `releaseNotes: ${formattedNotes || '""'}`;
+      out.push(...replacement.split("\n"));
+      let j = i + 1;
+      while (j < lines.length) {
+        if (/^  /.test(lines[j])) {
+          j++;
+        } else if (
+          lines[j] === "" &&
+          j + 1 < lines.length &&
+          (/^  /.test(lines[j + 1]) || lines[j + 1] === "")
+        ) {
+          j++;
+        } else {
+          break;
+        }
+      }
+      i = j - 1;
+      continue;
+    }
+    out.push(line);
+  }
+
+  if (!foundVersion) {
     throw new Error(`Could not find version field in ${manifestPath}`);
   }
-  content = content.replace(versionRe, `version: "${version}"`);
-
-  // Replace releaseNotes block (either single-line or multi-line folded/literal block)
-  const notesRe = /^releaseNotes:.*(?:\n(?:  .*|))*/m;
-  if (!notesRe.test(content)) {
+  if (!foundNotes) {
     throw new Error(`Could not find releaseNotes field in ${manifestPath}`);
   }
-  const replacement = formattedNotes.startsWith(">-")
-    ? `releaseNotes: ${formattedNotes}`
-    : `releaseNotes: ${formattedNotes || '""'}`;
-  content = content.replace(notesRe, replacement);
-
-  return content;
+  return out.join("\n");
 }
 
 function updateCompose(composePath, image, version, digest) {
